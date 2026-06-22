@@ -11,15 +11,50 @@ function initReveal() {
   });
 }
 
-window.addEventListener('load', initReveal);
+/* Cart State Management */
+function getCart() {
+  const cart = localStorage.getItem('lumara_cart');
+  return cart ? JSON.parse(cart) : [];
+}
 
-/* Bag */
-let count = 0;
-function addToBag(name) {
-  count++;
-  const bagCount = document.getElementById('bag-count');
-  if (bagCount) bagCount.textContent = count;
-  showToast(name + ' added to bag ✓');
+function saveCart(cart) {
+  localStorage.setItem('lumara_cart', JSON.stringify(cart));
+  updateBagCount();
+}
+
+function getCartCount() {
+  return getCart().reduce((acc, item) => acc + item.quantity, 0);
+}
+
+function updateBagCount() {
+  const count = getCartCount();
+  const bagCounts = document.querySelectorAll('#bag-count'); // There might be multiple or we just want to update all instances
+  bagCounts.forEach(el => el.textContent = count);
+}
+
+// Ensure the product object passed has: id, name, price, img, variant (optional)
+function addToBag(product) {
+  const cart = getCart();
+  // We identify items by id. For now, variant is hardcoded as 'Standard Wood' if omitted.
+  const variant = product.variant || 'Standard Wood';
+  
+  const existingIndex = cart.findIndex(i => i.id === product.id && i.variant === variant);
+  
+  if (existingIndex > -1) {
+    cart[existingIndex].quantity += 1;
+  } else {
+    cart.push({
+      id: product.id,
+      name: product.name,
+      price: product.price,
+      img: product.img,
+      variant: variant,
+      quantity: 1
+    });
+  }
+  
+  saveCart(cart);
+  showToast(product.name + ' added to bag ✓');
 }
 
 /* Toast */
@@ -27,7 +62,6 @@ let tt;
 function showToast(msg) {
   let t = document.getElementById('toast');
   if (!t) {
-    // Create toast if it doesn't exist
     t = document.createElement('div');
     t.id = 'toast';
     t.innerHTML = `
@@ -62,3 +96,16 @@ function handleSubscribe(e) {
     }, 4000);
   }
 }
+
+window.addEventListener('load', () => {
+  initReveal();
+  updateBagCount();
+
+  // Setup Bag button navigation
+  const bagBtns = document.querySelectorAll('#bag-btn');
+  bagBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      window.location.href = 'cart.html';
+    });
+  });
+});
