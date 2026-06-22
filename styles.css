@@ -1,0 +1,154 @@
+:root {
+  --bg:        #FAFAFA;
+  --white:     #FFFFFF;
+  --pink:      #FFD6E7;
+  --pink-mid:  #FFB8D4;
+  --blue:      #BDE0FE;
+  --blue-mid:  #93CBFD;
+  --lavender:  #EAD9FF;
+  --peach:     #FFE8CC;
+  --mint:      #C8F5E8;
+  --ink:       #111111;
+  --mid:       #555555;
+  --soft:      #999999;
+  --border:    #111111;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Nav ── */
+#navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(250,250,250,0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(17,17,17,0.1);
+}
+
+/* ── Scroll reveal ── */
+.reveal {
+  opacity: 0; transform: translateY(22px);
+  transition: opacity 0.8s cubic-bezier(0.22,1,0.36,1),
+              transform 0.8s cubic-bezier(0.22,1,0.36,1);
+}
+.reveal.in { opacity: 1; transform: none; }
+.d1 { transition-delay: 0.07s; }
+.d2 { transition-delay: 0.16s; }
+.d3 { transition-delay: 0.27s; }
+
+/* ── Hero blobs ── */
+.blob {
+  position: absolute; border-radius: 50%;
+  filter: blur(72px); pointer-events: none;
+}
+.blob-pink   { width:520px; height:520px; background:var(--pink);     opacity:0.75; top:-60px;  left:-80px; }
+.blob-blue   { width:440px; height:440px; background:var(--blue);     opacity:0.65; top:40px;   right:-60px; }
+.blob-lav    { width:320px; height:320px; background:var(--lavender); opacity:0.55; bottom:20px;left:30%;   }
+
+/* ── Buttons ── */
+.btn-dark {
+  background: var(--ink); color: white;
+  font-weight: 700; letter-spacing: 0.02em;
+  border: 2px solid var(--ink);
+  transition: background 0.18s, transform 0.15s;
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+}
+.btn-dark:hover { background: #333; transform: translateY(-1px); }
+
+.btn-ghost {
+  background: transparent; color: var(--ink);
+  font-weight: 600; letter-spacing: 0.02em;
+  border: 2px solid var(--ink);
+  transition: background 0.18s, transform 0.15s;
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+}
+.btn-ghost:hover { background: rgba(17,17,17,0.06); transform: translateY(-1px); }
+
+/* ── Cards ── */
+.card {
+  background: white; border: 1.5px solid var(--border);
+  border-radius: 18px; overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.22,1,0.36,1), box-shadow 0.3s;
+}
+.card:hover { transform: translateY(-7px); box-shadow: 0 22px 52px rgba(17,17,17,0.09); }
+
+/* ── Lamp pulse ── */
+@keyframes glow-p { 0%,100%{opacity:.6} 50%{opacity:1} }
+.bulb { animation: glow-p 3.2s ease-in-out infinite; }
+
+/* ── Marquee ── */
+@keyframes mq { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.mq-inner { animation: mq 26s linear infinite; white-space: nowrap; display:flex; gap:2.5rem; }
+
+/* ── Pill / tag ── */
+.pill {
+  background: white; border: 1.5px solid var(--ink);
+  border-radius: 100px; font-size: 0.7rem; font-weight: 700;
+  letter-spacing: 0.06em; color: var(--ink);
+  padding: 4px 12px; display: inline-block;
+}
+.pill-colored {
+  border: 1.5px solid var(--ink);
+  border-radius: 100px; font-size: 0.7rem; font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 4px 12px; display: inline-block;
+}
+
+/* ── Newsletter input ── */
+.email-in {
+  background: white; border: 2px solid var(--ink);
+  border-radius: 12px; color: var(--ink);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  padding: 14px 18px; font-size: 0.9rem;
+  transition: box-shadow 0.2s; width: 100%;
+}
+.email-in::placeholder { color: #aaa; }
+.email-in:focus { outline: none; box-shadow: 0 0 0 4px rgba(189,224,254,0.55); }
+
+/* ── Toast ── */
+#toast {
+  position: fixed; bottom: 2rem; left: 50%; z-index: 300;
+  transform: translateX(-50%) translateY(14px);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.35s, transform 0.35s;
+}
+#toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+/* ── Step box ── */
+.step-box {
+  background: white; border: 1.5px solid var(--ink);
+  border-radius: 16px; padding: 28px;
+}
+
+/* ── Feature card ── */
+.feat-card {
+  background: white; border: 1.5px solid var(--ink);
+  border-radius: 16px; padding: 28px 24px;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--pink-mid); border-radius: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,.bulb,.mq-inner { animation:none; transition:none; opacity:1; transform:none; }
+}
+
+/* Custom Image Wrapper for generated images to maintain style */
+.img-wrapper {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.card:hover .img-wrapper {
+  transform: scale(1.05);
+}

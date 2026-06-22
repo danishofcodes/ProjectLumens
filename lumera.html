@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumara — Build it Together</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar" class="px-6 md:px-14 py-4 flex items-center justify-between">
+  <a href="lumera.html" class="text-xl font-extrabold tracking-tight text-[#111]" style="letter-spacing:-0.01em">lumara</a>
+
+  <div class="hidden md:flex items-center gap-8">
+    <a href="lumera.html#story" class="text-sm font-medium text-[#555] hover:text-[#111] transition-colors">Our Story</a>
+    <a href="lumera.html#kits"  class="text-sm font-medium text-[#555] hover:text-[#111] transition-colors">The Kits</a>
+    <a href="team.html"   class="text-sm font-medium text-[#555] hover:text-[#111] transition-colors">Our Team</a>
+    <a href="build-auth.html"   class="text-sm font-medium text-[#555] hover:text-[#111] transition-colors">Build Guide</a>
+    <a href="contact.html"   class="text-sm font-medium text-[#555] hover:text-[#111] transition-colors">Contact</a>
+  </div>
+
+  <button id="bag-btn" class="btn-dark px-5 py-2.5 rounded-full text-sm gap-2">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+      <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/>
+      <path d="M16 10a4 4 0 0 1-8 0"/>
+    </svg>
+    Bag&nbsp;(<span id="bag-count">0</span>)
+  </button>
+</nav>
+
+
+<!-- HERO -->
+<section class="relative min-h-screen flex flex-col items-center justify-center text-center px-6 overflow-hidden pt-20">
+  <div class="blob blob-pink"></div>
+  <div class="blob blob-blue"></div>
+  <div class="blob blob-lav"></div>
+
+  <div class="relative z-10 max-w-4xl mx-auto">
+    <div class="pill mb-8 reveal" style="letter-spacing:0.08em">✦ &nbsp;Handmade kits · Ships across India</div>
+
+    <h1 class="reveal d1 font-extrabold leading-[1.0] mb-7 text-[#111]"
+        style="font-size:clamp(2.8rem,8.5vw,6.2rem); letter-spacing:-0.03em;">
+      Pick an evening.<br/>
+      Pour a smoothie.<br/>
+      <span style="background:var(--pink); border-radius:12px; padding:2px 14px; display:inline-block; margin-top:6px;">Build something beautiful.</span>
+    </h1>
+
+    <p class="reveal d2 text-[#555] text-lg md:text-xl max-w-xl mx-auto mb-10 leading-relaxed font-medium">
+      A lamp kit designed for one golden hour together — everything's in the box, no experience needed, phones happily forgotten.
+    </p>
+
+    <div class="reveal d3 flex flex-col sm:flex-row gap-3 justify-center">
+      <a href="#kits"  class="btn-dark px-8 py-4 rounded-full text-sm">See the Kits →</a>
+      <a href="build-auth.html" class="btn-ghost px-8 py-4 rounded-full text-sm">Start Building</a>
+    </div>
+  </div>
+
+  <div class="relative z-10 mt-16 flex flex-wrap justify-center gap-x-8 gap-y-3 reveal d3">
+    <span class="text-xs font-semibold text-[#777] flex items-center gap-2">
+      <span style="background:var(--blue); border-radius:50%; width:8px; height:8px; display:inline-block;"></span>
+      No experience needed
+    </span>
+    <span class="text-xs font-semibold text-[#777] flex items-center gap-2">
+      <span style="background:var(--pink); border-radius:50%; width:8px; height:8px; display:inline-block;"></span>
+      All components included
+    </span>
+    <span class="text-xs font-semibold text-[#777] flex items-center gap-2">
+      <span style="background:var(--lavender); border-radius:50%; width:8px; height:8px; display:inline-block;"></span>
+      Ships to Bangalore, Hyderabad &amp; Kolkata
+    </span>
+    <span class="text-xs font-semibold text-[#777] flex items-center gap-2">
+      <span style="background:var(--peach); border-radius:50%; width:8px; height:8px; display:inline-block;"></span>
+      20 mins – 1 hr build time
+    </span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="overflow-hidden py-4" style="background:var(--pink); border-top:1.5px solid var(--ink); border-bottom:1.5px solid var(--ink);">
+  <div class="mq-inner">
+    <span class="text-sm font-bold text-[#111]">✦ &nbsp;One evening, one lamp, one memory</span>
+    <span class="text-sm font-bold text-[#111]">✦ &nbsp;20 minutes to an hour</span>
+    <span class="text-sm font-bold text-[#111]">✦ &nbsp;Everything's in the box</span>
+    <span class="text-sm font-bold text-[#111]">✦ &nbsp;Looks premium when you're done</span>
+    <span class="text-sm font-bold text-[#111]">✦ &nbsp;Phones not required</span>
+    <span class="text-sm font-bold text-[#111]">✦ &nbsp;Perfect to gift</span>
+    <!-- duplicate -->
+    <span class="text-sm font-bold text-[#111]">✦ &nbsp;One evening, one lamp, one memory</span>
+    <span class="text-sm font-bold text-[#111]">✦ &nbsp;20 minutes to an hour</span>
+    <span class="text-sm font-bold text-[#111]">✦ &nbsp;Everything's in the box</span>
+    <span class="text-sm font-bold text-[#111]">✦ &nbsp;Looks premium when you're done</span>
+    <span class="text-sm font-bold text-[#111]">✦ &nbsp;Phones not required</span>
+    <span class="text-sm font-bold text-[#111]">✦ &nbsp;Perfect to gift</span>
+  </div>
+</div>
+
+
+<!-- STORY -->
+<section id="story" class="py-24 px-6 md:px-14" style="background:var(--blue); border-bottom:1.5px solid var(--ink);">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+    <div class="reveal">
+      <div class="pill mb-6">The Lumara Idea</div>
+      <h2 class="font-extrabold text-[#111] mb-6 leading-[1.08]"
+          style="font-size:clamp(2.2rem,5vw,3.6rem); letter-spacing:-0.025em;">
+        Imagine a favourite evening.<br/>
+        A smoothie on the table.<br/>
+        <span style="background:white; border-radius:8px; padding:1px 10px;">You're both building something.</span>
+      </h2>
+      <p class="text-[#444] leading-loose mb-5 font-medium">
+        The table's clear. There's something cold to drink. You open the box and piece by piece, together, build something that's going to glow in your home for years.
+      </p>
+      <p class="text-[#444] leading-loose mb-8 font-medium">
+        That's what Lumara is — a lamp kit designed around the hour, not just the object. The lamp is beautiful. The memory of making it is the point.
+      </p>
+      <a href="#kits" class="btn-dark px-7 py-3.5 rounded-full text-sm">Shop the Kits →</a>
+    </div>
+
+    <div class="reveal d2">
+      <div class="card p-0 overflow-hidden" style="border:2px solid var(--ink);">
+        <div class="relative flex items-center justify-center overflow-hidden"
+             style="aspect-ratio:1; background:var(--lavender);">
+          <img src="assets/desk.png" alt="The Work Light" class="w-full h-full object-cover mix-blend-multiply opacity-90 transition-transform duration-500 hover:scale-105"/>
+        </div>
+        <div class="p-6" style="background:white; border-top:1.5px solid var(--ink);">
+          <p class="text-sm font-semibold text-[#555] leading-relaxed">
+            "We built this on a Wednesday with leftover pizza and a YouTube playlist. It's been on our desk every day since." &nbsp;— Aarav &amp; Priya, Bangalore
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- PRODUCTS -->
+<section id="kits" class="py-24 px-6 md:px-14" style="background:var(--bg);">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-14 reveal">
+      <div class="pill mb-5">Three kits. One collection.</div>
+      <h2 class="font-extrabold text-[#111] leading-tight"
+          style="font-size:clamp(2.2rem,5.5vw,3.8rem); letter-spacing:-0.03em;">
+        Pick your evening.
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-7 items-end">
+      
+      <!-- Bedside -->
+      <div class="card reveal d1">
+        <div class="relative flex items-center justify-center overflow-hidden"
+             style="aspect-ratio:4/5; background:var(--pink); border-bottom:1.5px solid var(--ink);">
+          <div class="pill-colored absolute top-4 right-4 z-10" style="background:white; color:var(--ink);">45 min</div>
+          <img src="assets/bedside.png" alt="Bedside Lamp" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+        </div>
+        <div class="p-6">
+          <div class="flex items-center justify-between mb-3">
+            <p class="text-xs font-bold tracking-widest text-[#999] uppercase">Bedside Kit</p>
+            <span class="text-xs font-bold text-[#111]" style="background:var(--mint); border-radius:100px; padding:2px 10px; border:1px solid var(--ink);">In stock</span>
+          </div>
+          <h3 class="font-extrabold text-2xl text-[#111] mb-2" style="letter-spacing:-0.02em;">The Quiet Light</h3>
+          <p class="text-sm text-[#666] mb-5 leading-relaxed">
+            For the nightstand and the slow Saturday. Sit together one evening and build the warmest corner of your bedroom.
+          </p>
+          <div class="border-t border-[rgba(17,17,17,0.1)] pt-5 flex items-end justify-between mb-5">
+            <div>
+              <p class="font-extrabold text-2xl text-[#111]">₹1,499</p>
+              <p class="text-xs text-[#999] font-medium">all components included</p>
+            </div>
+          </div>
+          <div class="flex gap-2.5">
+            <button onclick="addToBag('The Quiet Light')" class="btn-dark flex-1 py-3.5 rounded-xl text-sm">Add to Bag</button>
+            <a href="pdp.html?product=bedside" class="btn-ghost px-4 py-3.5 rounded-xl text-sm">View</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Desk -->
+      <div class="card reveal d2 md:-translate-y-5">
+        <div class="relative flex items-center justify-center overflow-hidden"
+             style="aspect-ratio:4/5; background:var(--blue); border-bottom:1.5px solid var(--ink);">
+          <div class="pill-colored absolute top-4 right-4 z-10" style="background:white; color:var(--ink);">25 min</div>
+          <div class="pill-colored absolute top-4 left-4 z-10" style="background:var(--ink); color:white;">Bestseller ✦</div>
+          <img src="assets/desk.png" alt="Desk Lamp" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+        </div>
+        <div class="p-6">
+          <div class="flex items-center justify-between mb-3">
+            <p class="text-xs font-bold tracking-widest text-[#999] uppercase">Desk Kit</p>
+            <span class="text-xs font-bold text-[#111]" style="background:var(--mint); border-radius:100px; padding:2px 10px; border:1px solid var(--ink);">In stock</span>
+          </div>
+          <h3 class="font-extrabold text-2xl text-[#111] mb-2" style="letter-spacing:-0.02em;">The Work Light</h3>
+          <p class="text-sm text-[#666] mb-5 leading-relaxed">
+            25 minutes, two of you, one result that earns its spot on your desk — because you put it there with your own hands.
+          </p>
+          <div class="border-t border-[rgba(17,17,17,0.1)] pt-5 flex items-end justify-between mb-5">
+            <div>
+              <p class="font-extrabold text-2xl text-[#111]">₹1,199</p>
+              <p class="text-xs text-[#999] font-medium">all components included</p>
+            </div>
+          </div>
+          <div class="flex gap-2.5">
+            <button onclick="addToBag('The Work Light')" class="btn-dark flex-1 py-3.5 rounded-xl text-sm">Add to Bag</button>
+            <a href="pdp.html?product=desk" class="btn-ghost px-4 py-3.5 rounded-xl text-sm">View</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floor -->
+      <div class="card reveal d3">
+        <div class="relative flex items-center justify-center overflow-hidden"
+             style="aspect-ratio:4/5; background:var(--lavender); border-bottom:1.5px solid var(--ink);">
+          <div class="pill-colored absolute top-4 right-4 z-10" style="background:white; color:var(--ink);">60 min</div>
+          <img src="assets/floor.png" alt="Floor Lamp" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+        </div>
+        <div class="p-6">
+          <div class="flex items-center justify-between mb-3">
+            <p class="text-xs font-bold tracking-widest text-[#999] uppercase">Floor Lamp Kit</p>
+            <span class="text-xs font-bold text-[#111]" style="background:var(--mint); border-radius:100px; padding:2px 10px; border:1px solid var(--ink);">In stock</span>
+          </div>
+          <h3 class="font-extrabold text-2xl text-[#111] mb-2" style="letter-spacing:-0.02em;">The Corner Piece</h3>
+          <p class="text-sm text-[#666] mb-5 leading-relaxed">
+            An hour together. A corner completely transformed. The one guests always ask about — and you get to say you made it.
+          </p>
+          <div class="border-t border-[rgba(17,17,17,0.1)] pt-5 flex items-end justify-between mb-5">
+            <div>
+              <p class="font-extrabold text-2xl text-[#111]">₹2,499</p>
+              <p class="text-xs text-[#999] font-medium">all components included</p>
+            </div>
+          </div>
+          <div class="flex gap-2.5">
+            <button onclick="addToBag('The Corner Piece')" class="btn-dark flex-1 py-3.5 rounded-xl text-sm">Add to Bag</button>
+            <a href="pdp.html?product=floor" class="btn-ghost px-4 py-3.5 rounded-xl text-sm">View</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="py-10 px-6 md:px-14" style="background:white; border-top:1.5px solid var(--ink);">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+    <div class="text-center md:text-left">
+      <p class="font-extrabold text-xl text-[#111]" style="letter-spacing:-0.01em">lumara</p>
+      <p class="text-xs text-[#999] font-semibold mt-1 tracking-wide">Kolkata · Hyderabad · Bangalore</p>
+      <div class="mt-4 flex gap-3 justify-center md:justify-start">
+        <a href="#" class="w-8 h-8 rounded-full border border-[#111] flex items-center justify-center text-[#111] hover:bg-[#111] hover:text-white transition-colors">
+          <i class="fab fa-instagram text-sm"></i>
+        </a>
+        <a href="#" class="w-8 h-8 rounded-full border border-[#111] flex items-center justify-center text-[#111] hover:bg-[#111] hover:text-white transition-colors">
+          <i class="fab fa-twitter text-sm"></i>
+        </a>
+        <a href="#" class="w-8 h-8 rounded-full border border-[#111] flex items-center justify-center text-[#111] hover:bg-[#111] hover:text-white transition-colors">
+          <i class="fab fa-facebook-f text-sm"></i>
+        </a>
+      </div>
+    </div>
+    <div class="flex flex-wrap justify-center gap-7">
+      <a href="team.html" class="text-xs font-semibold text-[#777] hover:text-[#111] transition-colors tracking-wide">About Team</a>
+      <a href="build-auth.html" class="text-xs font-semibold text-[#777] hover:text-[#111] transition-colors tracking-wide">Build Guide</a>
+      <a href="contact.html" class="text-xs font-semibold text-[#777] hover:text-[#111] transition-colors tracking-wide">Contact Us</a>
+    </div>
+    <div class="flex flex-col items-center md:items-end gap-2">
+      <p class="text-xs text-[#aaa] font-semibold">© 2026 Lumara. Made in India. 🇮🇳</p>
+      <div class="flex items-center gap-2 mt-2 px-3 py-1.5 border border-[#e5e5e5] rounded-md bg-[#f9f9f9]">
+        <i class="fab fa-amazon text-[#FF9900] text-lg"></i>
+        <span class="text-xs font-bold text-[#333]">Selling on Amazon</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="shared.js"></script>
+
+</body>
+</html>

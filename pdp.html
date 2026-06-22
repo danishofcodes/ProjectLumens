@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumara — Product Details</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="bg-[#FAFAFA] min-h-screen flex flex-col">
+
+<!-- NAV -->
+<nav id="navbar" class="px-6 md:px-14 py-4 flex items-center justify-between">
+  <a href="lumera.html" class="text-xl font-extrabold tracking-tight text-[#111]" style="letter-spacing:-0.01em">lumara</a>
+  <div class="hidden md:flex items-center gap-8">
+    <a href="lumera.html#story" class="text-sm font-medium text-[#555] hover:text-[#111] transition-colors">Our Story</a>
+    <a href="lumera.html#kits"  class="text-sm font-medium text-[#555] hover:text-[#111] transition-colors">The Kits</a>
+    <a href="team.html"   class="text-sm font-medium text-[#555] hover:text-[#111] transition-colors">Our Team</a>
+    <a href="build-auth.html"   class="text-sm font-medium text-[#555] hover:text-[#111] transition-colors">Build Guide</a>
+    <a href="contact.html"   class="text-sm font-medium text-[#555] hover:text-[#111] transition-colors">Contact</a>
+  </div>
+  <button id="bag-btn" class="btn-dark px-5 py-2.5 rounded-full text-sm gap-2">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+    Bag&nbsp;(<span id="bag-count">0</span>)
+  </button>
+</nav>
+
+<!-- PDP CONTENT -->
+<main class="flex-grow pt-32 pb-24 px-6 md:px-14">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-start">
+    
+    <!-- Image Gallery -->
+    <div class="reveal d1">
+      <div class="card p-0 overflow-hidden" style="border:2px solid var(--ink);">
+        <div id="pdp-bg" class="relative flex items-center justify-center overflow-hidden" style="aspect-ratio:4/5; background:var(--bg);">
+          <img id="pdp-img" src="assets/desk.png" alt="Product" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Details -->
+    <div class="reveal d2 flex flex-col pt-4">
+      <div class="mb-4">
+        <a href="lumera.html#kits" class="text-xs font-bold text-[#999] uppercase tracking-widest hover:text-[#111]">← Back to Kits</a>
+      </div>
+      
+      <div class="flex items-center gap-3 mb-4">
+        <span class="text-xs font-bold text-[#111]" style="background:var(--mint); border-radius:100px; padding:4px 12px; border:1px solid var(--ink);">In stock</span>
+        <span id="pdp-time" class="pill-colored" style="background:white; color:var(--ink);">25 min build</span>
+      </div>
+
+      <h1 id="pdp-title" class="font-extrabold text-4xl md:text-5xl text-[#111] mb-4" style="letter-spacing:-0.03em;">The Work Light</h1>
+      
+      <p id="pdp-price" class="font-extrabold text-3xl text-[#111] mb-6">₹1,199</p>
+
+      <p id="pdp-desc" class="text-base text-[#555] leading-loose font-medium mb-8">
+        25 minutes, two of you, one result that earns its spot on your desk — because you put it there with your own hands. Everything you need is in the box.
+      </p>
+
+      <div class="mb-8">
+        <h4 class="font-extrabold text-lg text-[#111] mb-3">What's in the box?</h4>
+        <ul class="text-[#555] font-medium leading-relaxed list-disc list-inside space-y-2">
+          <li>Pre-cut, pre-finished wooden components</li>
+          <li>Warm LED bulb and premium fabric cable</li>
+          <li>All necessary screws and fittings</li>
+          <li>Illustrated build guide (and a link to our digital guide)</li>
+        </ul>
+      </div>
+
+      <button id="pdp-add-btn" class="btn-dark w-full py-4 rounded-xl text-lg mb-4">Add to Bag</button>
+      <div class="flex items-center justify-center gap-2 text-sm text-[#777] font-medium">
+        <i class="fas fa-truck text-[#111]"></i>
+        <span>Free shipping across India</span>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="py-10 px-6 md:px-14" style="background:white; border-top:1.5px solid var(--ink);">
+  <!-- same footer as lumera.html -->
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+    <div class="text-center md:text-left">
+      <p class="font-extrabold text-xl text-[#111]" style="letter-spacing:-0.01em">lumara</p>
+      <p class="text-xs text-[#999] font-semibold mt-1 tracking-wide">Kolkata · Hyderabad · Bangalore</p>
+      <div class="mt-4 flex gap-3 justify-center md:justify-start">
+        <a href="#" class="w-8 h-8 rounded-full border border-[#111] flex items-center justify-center text-[#111] hover:bg-[#111] hover:text-white transition-colors"><i class="fab fa-instagram text-sm"></i></a>
+        <a href="#" class="w-8 h-8 rounded-full border border-[#111] flex items-center justify-center text-[#111] hover:bg-[#111] hover:text-white transition-colors"><i class="fab fa-twitter text-sm"></i></a>
+        <a href="#" class="w-8 h-8 rounded-full border border-[#111] flex items-center justify-center text-[#111] hover:bg-[#111] hover:text-white transition-colors"><i class="fab fa-facebook-f text-sm"></i></a>
+      </div>
+    </div>
+    <div class="flex flex-wrap justify-center gap-7">
+      <a href="team.html" class="text-xs font-semibold text-[#777] hover:text-[#111] transition-colors tracking-wide">About Team</a>
+      <a href="build-auth.html" class="text-xs font-semibold text-[#777] hover:text-[#111] transition-colors tracking-wide">Build Guide</a>
+      <a href="contact.html" class="text-xs font-semibold text-[#777] hover:text-[#111] transition-colors tracking-wide">Contact Us</a>
+    </div>
+    <div class="flex flex-col items-center md:items-end gap-2">
+      <p class="text-xs text-[#aaa] font-semibold">© 2026 Lumara. Made in India. 🇮🇳</p>
+      <div class="flex items-center gap-2 mt-2 px-3 py-1.5 border border-[#e5e5e5] rounded-md bg-[#f9f9f9]">
+        <i class="fab fa-amazon text-[#FF9900] text-lg"></i>
+        <span class="text-xs font-bold text-[#333]">Selling on Amazon</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="shared.js"></script>
+<script>
+  const products = {
+    bedside: {
+      title: "The Quiet Light",
+      price: "₹1,499",
+      desc: "For the nightstand and the slow Saturday. Sit together one evening and build the warmest corner of your bedroom.",
+      time: "45 min build",
+      img: "assets/bedside.png",
+      bg: "var(--pink)"
+    },
+    desk: {
+      title: "The Work Light",
+      price: "₹1,199",
+      desc: "25 minutes, two of you, one result that earns its spot on your desk — because you put it there with your own hands. Everything you need is in the box.",
+      time: "25 min build",
+      img: "assets/desk.png",
+      bg: "var(--blue)"
+    },
+    floor: {
+      title: "The Corner Piece",
+      price: "₹2,499",
+      desc: "An hour together. A corner completely transformed. The one guests always ask about — and you get to say you made it.",
+      time: "60 min build",
+      img: "assets/floor.png",
+      bg: "var(--lavender)"
+    }
+  };
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const prodId = urlParams.get('product') || 'desk';
+  const prod = products[prodId] || products['desk'];
+
+  document.getElementById('pdp-title').textContent = prod.title;
+  document.getElementById('pdp-price').textContent = prod.price;
+  document.getElementById('pdp-desc').textContent = prod.desc;
+  document.getElementById('pdp-time').textContent = prod.time;
+  document.getElementById('pdp-img').src = prod.img;
+  document.getElementById('pdp-bg').style.background = prod.bg;
+
+  document.getElementById('pdp-add-btn').addEventListener('click', () => {
+    addToBag(prod.title);
+  });
+</script>
+
+</body>
+</html>
