@@ -69,7 +69,13 @@
         </ul>
       </div>
 
-      <button id="pdp-add-btn" class="btn-dark w-full py-4 rounded-xl text-lg mb-4">Add to Bag</button>
+      <button id="pdp-add-btn" class="btn-dark w-full py-4 rounded-xl text-lg mb-2">Add to Bag</button>
+      <p class="text-xs text-center font-bold mb-4 bg-[#FFD6E7] text-[#111] py-1.5 rounded-lg border border-[var(--ink)] shadow-sm">Get 10% community discount on ordering here!</p>
+      
+      <a href="https://www.amazon.in" target="_blank" class="w-full flex items-center justify-center gap-2 py-3 rounded-xl border-2 border-[#e5e5e5] text-[#111] hover:bg-[#fafafa] transition-colors mb-4 font-bold">
+        <i class="fab fa-amazon text-[#FF9900] text-lg"></i> Buy on Amazon
+      </a>
+
       <div class="flex items-center justify-center gap-2 text-sm text-[#777] font-medium">
         <i class="fas fa-truck text-[#111]"></i>
         <span>Free shipping across India</span>
@@ -147,7 +153,12 @@
   document.getElementById('pdp-bg').style.background = prod.bg;
 
   document.getElementById('pdp-add-btn').addEventListener('click', () => {
-    addToBag(prod.title);
+    addToBag({
+      id: prodId,
+      name: prod.title,
+      price: parseInt(prod.price.replace(/[^0-9]/g, '')),
+      img: prod.img
+    });
   });
 </script>
 
