@@ -116,6 +116,10 @@
               <span>Subtotal</span>
               <span id="summary-subtotal" class="font-bold text-[#111]">₹0</span>
             </div>
+            <div id="discount-row" class="hidden justify-between items-center text-sm font-bold text-[#e11d48]">
+              <span>Community Discount (25%)</span>
+              <span id="summary-discount">-₹0</span>
+            </div>
             <div class="flex justify-between items-center text-sm font-medium text-[#555]">
               <span>Shipping</span>
               <span class="text-xs text-[#999] text-right max-w-[150px]">Calculated after order confirmation</span>
@@ -196,7 +200,22 @@
     });
 
     document.getElementById('summary-subtotal').textContent = '₹' + subtotal.toLocaleString();
-    document.getElementById('summary-total').textContent = '₹' + subtotal.toLocaleString();
+    
+    const discount = Math.round(subtotal * 0.25);
+    const discountRow = document.getElementById('discount-row');
+    const discountEl = document.getElementById('summary-discount');
+    
+    if (discount > 0) {
+      discountRow.classList.remove('hidden');
+      discountRow.classList.add('flex');
+      discountEl.textContent = '-₹' + discount.toLocaleString();
+    } else {
+      discountRow.classList.add('hidden');
+      discountRow.classList.remove('flex');
+    }
+
+    const total = subtotal - discount;
+    document.getElementById('summary-total').textContent = '₹' + total.toLocaleString();
   }
 
   function updateQty(index, change) {
@@ -236,6 +255,8 @@
     };
 
     let subtotal = cart.reduce((acc, item) => acc + (item.price * item.quantity), 0);
+    let discount = Math.round(subtotal * 0.25);
+    let total = subtotal - discount;
     const orderId = 'LUM-' + Math.floor(100000 + Math.random() * 900000);
 
     const orderPayload = {
@@ -246,8 +267,9 @@
       items: cart,
       summary: {
         subtotal: subtotal,
+        discount: discount,
         shipping: "Calculated later",
-        total: subtotal
+        total: total
       }
     };
 
