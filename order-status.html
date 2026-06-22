@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumara — Order Status</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="bg-[#FAFAFA] min-h-screen flex flex-col">
+
+<!-- NAV -->
+<nav id="navbar" class="px-6 md:px-14 py-4 flex items-center justify-between bg-white border-b border-[rgba(17,17,17,0.1)] sticky top-0 z-50">
+  <a href="lumera.html" class="text-xl font-extrabold tracking-tight text-[#111]" style="letter-spacing:-0.01em">lumara</a>
+  <div class="hidden md:flex items-center gap-8">
+    <a href="lumera.html#story" class="text-sm font-medium text-[#555] hover:text-[#111] transition-colors">Our Story</a>
+    <a href="lumera.html#kits"  class="text-sm font-medium text-[#555] hover:text-[#111] transition-colors">The Kits</a>
+    <a href="team.html"   class="text-sm font-medium text-[#555] hover:text-[#111] transition-colors">Our Team</a>
+    <a href="build-auth.html"   class="text-sm font-medium text-[#555] hover:text-[#111] transition-colors">Build Guide</a>
+    <a href="contact.html"   class="text-sm font-medium text-[#555] hover:text-[#111] transition-colors">Contact</a>
+  </div>
+  <button id="bag-btn" class="btn-dark px-5 py-2.5 rounded-full text-sm gap-2">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+    Bag&nbsp;(<span id="bag-count">0</span>)
+  </button>
+</nav>
+
+<!-- ORDER STATUS CONTENT -->
+<main class="flex-grow pt-24 pb-24 px-6 md:px-14 flex items-center justify-center">
+  <div class="max-w-2xl w-full">
+    
+    <div class="text-center mb-10 reveal d1">
+      <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-[var(--mint)] text-[var(--ink)] mb-6 shadow-md border-2 border-[var(--ink)]">
+        <i class="fas fa-check text-4xl"></i>
+      </div>
+      <h1 class="font-extrabold text-3xl md:text-4xl text-[#111] mb-3" style="letter-spacing:-0.02em;">Order Confirmed!</h1>
+      <p class="text-[#555] font-medium text-lg mb-2">Thank you for building with Lumara.</p>
+      <p class="text-[#777] text-sm">We've sent a confirmation email with these details.</p>
+    </div>
+
+    <div class="card p-8 md:p-10 reveal d2" style="border:2px solid var(--ink); box-shadow: 8px 8px 0 var(--ink);">
+      <div class="flex justify-between items-center border-b border-[#e5e5e5] pb-6 mb-8">
+        <div>
+          <p class="text-xs font-bold text-[#999] uppercase tracking-widest mb-1">Order ID</p>
+          <p id="display-order-id" class="font-extrabold text-xl text-[#111]">LUM-XXXXXX</p>
+        </div>
+        <div class="text-right">
+          <p class="text-xs font-bold text-[#999] uppercase tracking-widest mb-1">Status</p>
+          <div class="pill-colored" style="background:var(--pink); color:var(--ink);">Processing</div>
+        </div>
+      </div>
+
+      <!-- Tracking UI -->
+      <div class="relative mb-10 pt-4">
+        <div class="absolute left-4 md:left-[50%] top-0 bottom-0 w-1 bg-[#eee] -translate-x-1/2 hidden md:block"></div>
+        <div class="absolute left-6 top-0 bottom-0 w-1 bg-[#eee] md:hidden"></div>
+
+        <div class="space-y-8 relative z-10">
+          
+          <!-- Step 1 -->
+          <div class="flex items-center md:justify-center gap-4 relative">
+            <div class="hidden md:block w-1/2 text-right pr-8">
+              <p class="font-bold text-[#111]">Order Confirmed</p>
+              <p class="text-xs text-[#777]">Your order has been placed.</p>
+            </div>
+            <div class="w-8 h-8 rounded-full border-[3px] border-[var(--ink)] bg-[var(--ink)] flex items-center justify-center text-white flex-shrink-0 relative z-10 shadow-sm ml-2 md:ml-0">
+              <i class="fas fa-check text-xs"></i>
+            </div>
+            <div class="md:w-1/2 md:pl-8">
+              <p class="font-bold text-[#111] md:hidden">Order Confirmed</p>
+              <p class="text-xs text-[#777] md:hidden">Your order has been placed.</p>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="flex items-center md:justify-center gap-4 relative opacity-100">
+            <div class="hidden md:block w-1/2 text-right pr-8">
+              <p class="font-bold text-[#111]">Processing</p>
+              <p class="text-xs text-[#777]">We are preparing your kit.</p>
+            </div>
+            <div class="w-8 h-8 rounded-full border-[3px] border-[var(--ink)] bg-white flex items-center justify-center flex-shrink-0 relative z-10 ml-2 md:ml-0">
+               <div class="w-2.5 h-2.5 rounded-full bg-[var(--ink)] animate-pulse"></div>
+            </div>
+            <div class="md:w-1/2 md:pl-8">
+              <p class="font-bold text-[#111] md:hidden">Processing</p>
+              <p class="text-xs text-[#777] md:hidden">We are preparing your kit.</p>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="flex items-center md:justify-center gap-4 relative opacity-40">
+            <div class="hidden md:block w-1/2 text-right pr-8">
+              <p class="font-bold text-[#111]">Shipped</p>
+            </div>
+            <div class="w-8 h-8 rounded-full border-[3px] border-[#ccc] bg-[#fafafa] flex-shrink-0 relative z-10 ml-2 md:ml-0"></div>
+            <div class="md:w-1/2 md:pl-8">
+              <p class="font-bold text-[#111] md:hidden">Shipped</p>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="flex items-center md:justify-center gap-4 relative opacity-40">
+            <div class="hidden md:block w-1/2 text-right pr-8">
+              <p class="font-bold text-[#111]">Delivered</p>
+            </div>
+            <div class="w-8 h-8 rounded-full border-[3px] border-[#ccc] bg-[#fafafa] flex-shrink-0 relative z-10 ml-2 md:ml-0"></div>
+            <div class="md:w-1/2 md:pl-8">
+              <p class="font-bold text-[#111] md:hidden">Delivered</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      
+      <div class="bg-[#fafafa] p-5 rounded-xl border border-[#e5e5e5]">
+        <h4 class="font-bold text-[#111] mb-2 text-sm">Need Help?</h4>
+        <p class="text-xs text-[#555] leading-relaxed">
+          If you need to change your shipping address or have any questions about your order, please <a href="contact.html" class="text-[var(--ink)] underline font-bold">contact us</a> quoting your Order ID.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="mt-10 text-center">
+      <a href="lumera.html" class="font-bold text-[var(--ink)] hover:underline">← Continue Shopping</a>
+    </div>
+
+  </div>
+</main>
+
+<script src="shared.js"></script>
+<script>
+  window.addEventListener('load', () => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const orderId = urlParams.get('orderId');
+    if(orderId) {
+      document.getElementById('display-order-id').textContent = orderId;
+    }
+  });
+</script>
+</body>
+</html>
